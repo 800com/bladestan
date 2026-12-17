@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use Rector\CodingStyle\Rector\Encapsed\EncapsedStringsToSprintfRector;
 use Rector\Config\RectorConfig;
 use Rector\ValueObject\PhpVersion;
 
@@ -17,7 +16,6 @@ return RectorConfig::configure()
     ->withImportNames()
     ->withSkip([
         '*/Fixture/*',
-        EncapsedStringsToSprintfRector::class, // sprint hurts performance noticeably
     ])
     ->withPhpVersion(PhpVersion::PHP_81)
     ->withComposerBased(phpunit: true)
