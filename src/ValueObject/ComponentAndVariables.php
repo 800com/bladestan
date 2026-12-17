@@ -67,7 +67,9 @@ final class ComponentAndVariables extends AbstractInlinedElement
                 $props = substr($directive, 7, -1);
             }
 
-            $includedContent = str_replace($directive, '', $includedContent);
+            // Keep the line breaks, the line numbers are added after the directive is removed
+            $lineBreaks = str_repeat(PHP_EOL, substr_count($directive, PHP_EOL));
+            $includedContent = str_replace($directive, $lineBreaks, $includedContent);
             $props = $this->arrayStringToArrayConverter->convert($props);
             $this->defaults = array_filter(
                 $props,

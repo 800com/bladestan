@@ -24,6 +24,32 @@ final class BladeRuleTest extends RuleTestCase
         $this->analyse([$analysedFile], $expectedErrorsWithLines);
     }
 
+    public function testErrorsBelowMultilinePropsPointToTheirTemplateLine(): void
+    {
+        $errors = $this->gatherAnalyserErrors([__DIR__ . '/Fixture/component-with-multiline-props.php']);
+
+        $templateLines = [];
+        foreach ($errors as $error) {
+            $metadata = $error->getMetadata();
+            $templateLines[$error->getMessage()] = [$metadata['template_file_path'], $metadata['template_line']];
+        }
+
+        $this->assertEquals([
+            'Binary operation "+" between \'above\' and 1 results in an error.' => [
+                'components/multiline-props.blade.php',
+                1,
+            ],
+            'Binary operation "+" between \'below\' and 2 results in an error.' => [
+                'components/multiline-props.blade.php',
+                6,
+            ],
+            'Binary operation "+" between \'page\' and 3 results in an error.' => [
+                'component-with-multiline-props.blade.php',
+                2,
+            ],
+        ], $templateLines);
+    }
+
     public static function provideData(): Iterator
     {
         yield [__DIR__ . '/Fixture/arrayable.php', [
